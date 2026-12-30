@@ -1,18 +1,25 @@
 {
   "apiVersion": 3,
   "name": "bitcoin-block/price",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "title": "Bitcoin Block",
   "category": "widgets",
   "icon": "chart-line",
-  "description": "Display Bitcoin prices and convert satoshis.",
+  "description": "Display the Bitcoin price and daily market change.",
   "textdomain": "bitcoin-block",
   "attributes": {
-    "currency": {"type":"string","default":"USD"},
-    "theme": {"type":"string","default":"dark"},
-    "converter": {"type":"boolean","default":true}
+    "currency": {
+      "type": "string",
+      "default": "USD"
+    },
+    "theme": {
+      "type": "string",
+      "default": "dark"
+    }
   },
-  "supports": {"html":false},
+  "supports": {
+    "html": false
+  },
   "editorScript": "bitcoin-block-editor",
   "style": "bitcoin-block-style"
 }
