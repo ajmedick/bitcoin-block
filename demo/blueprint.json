@@ -15,7 +15,7 @@
       "pluginData": {
         "resource": "git:directory",
         "url": "https://github.com/ajmedick/bitcoin-block.git",
-        "ref": "d59c7ca24e523c2401f998b7d14d82ef78b60f72",
+        "ref": "30cfc8ece195b3c1e07b43c83913e8bd065066ef",
         "path": "/"
       },
       "options": {
