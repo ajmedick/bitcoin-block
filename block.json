@@ -1,12 +1,12 @@
 {
   "apiVersion": 3,
   "name": "bitcoin-block/price",
-  "version": "1.1.3",
+  "version": "1.1.4",
   "title": "Bitcoin Block",
   "category": "widgets",
   "icon": "chart-line",
   "description": "Display the Bitcoin price and daily market change.",
-  "textdomain": "bitcoin-block",
+  "textdomain": "bitcoin-block-by-alex-medick",
   "attributes": {
     "currency": {
       "type": "string",
