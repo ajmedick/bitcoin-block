@@ -2,17 +2,18 @@
 /**
  * Plugin Name: Bitcoin Block
  * Description: A lightweight Bitcoin price ticker with daily price change.
- * Version: 1.1.2
+ * Version: 1.1.3
  * Requires at least: 6.3
  * Requires PHP: 7.4
  * Author: Alex Medick
+ * Author URI: https://alexmedick.com/
  * License: GPL-2.0-or-later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain: bitcoin-block
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-const BITCOIN_BLOCK_VERSION = '1.1.2';
+const BITCOIN_BLOCK_VERSION = '1.1.3';
 
 function bitcoin_block_boot() {
     wp_register_script( 'bitcoin-block-editor', plugins_url( 'assets/editor.js', __FILE__ ), array( 'wp-blocks', 'wp-element', 'wp-block-editor', 'wp-components', 'wp-i18n' ), BITCOIN_BLOCK_VERSION, true );
