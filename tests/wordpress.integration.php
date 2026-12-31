@@ -57,6 +57,6 @@ bb_test(is_array($real) && isset($real['USD']) && $real['USD'] > 0, 'Live price 
 $change = bitcoin_block_change($real,'USD');
 bb_test(is_array($change) && isset($change['percent'], $change['hours']), 'Live historical endpoint and change calculation');
 $html = do_shortcode('[bitcoin_block]');
-bb_test(strpos($html,'bitcoin-block__movement') !== false && strpos($html,'mempool.space') !== false, 'Live ticker renders');
+bb_test(strpos($html,'bitcoin-block__movement') !== false && strpos($html,'mempool.space') === false && strpos($html,'As of') !== false, 'Live ticker renders timestamp without provider branding');
 bb_reset();
 update_option('bitcoin_block_consent', false);

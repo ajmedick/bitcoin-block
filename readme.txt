@@ -3,7 +3,7 @@ Tags: bitcoin, cryptocurrency, block, price, satoshi
 Requires at least: 6.3
 Requires PHP: 7.4
 Tested up to: 7.2
-Stable tag: 1.1.1
+Stable tag: 1.1.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -21,6 +21,8 @@ Bitcoin Block displays the latest available Bitcoin price in USD, EUR or GBP, wi
 When enabled by a site administrator, the WordPress server requests Bitcoin prices from https://mempool.space/api/v1/prices and a historical observation near one day earlier from https://mempool.space/api/v1/historical-price. The service receives ordinary server request metadata such as the server IP address. No visitor tracking or personal inputs are sent. See https://mempool.space/docs/api/rest for API details and rate limits, and https://mempool.space/terms-of-service for service terms. Prices are cached for five minutes; failed requests may display older data with its timestamp. Historical lookups are cached per currency. The displayed change period reflects the actual hours between available observations, rounded to the nearest hour; change is unavailable when no sufficiently recent comparison exists. Prices are indicative, not execution quotes. The editor uses illustrative values and does not call the service.
 
 == Changelog ==
+= 1.1.2 =
+* Removed the public-facing data-provider label; source disclosure remains in settings and documentation.
 = 1.1.1 =
 * Added translation placeholder comments and verified compatibility with WordPress 7.2.
 * Fixed uninstall variable naming.
