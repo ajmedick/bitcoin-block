@@ -48,4 +48,6 @@ jobs:
         run: |
           cd "$RUNNER_TEMP/wordpress"
           wp plugin install plugin-check --activate
-          wp plugin check bitcoin-block --format=table
+          set -o pipefail
+          wp plugin check bitcoin-block --format=table | tee plugin-check.txt
+          if grep -E "[[:space:]]ERROR[[:space:]]" plugin-check.txt; then exit 1; fi

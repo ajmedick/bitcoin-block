@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Bitcoin Block
  * Description: A lightweight Bitcoin price ticker with daily price change.
- * Version: 1.1.0
+ * Version: 1.1.1
  * Requires at least: 6.3
  * Requires PHP: 7.4
  * Author: Alex Medick
@@ -12,7 +12,7 @@
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-const BITCOIN_BLOCK_VERSION = '1.1.0';
+const BITCOIN_BLOCK_VERSION = '1.1.1';
 
 function bitcoin_block_boot() {
     wp_register_script( 'bitcoin-block-editor', plugins_url( 'assets/editor.js', __FILE__ ), array( 'wp-blocks', 'wp-element', 'wp-block-editor', 'wp-components', 'wp-i18n' ), BITCOIN_BLOCK_VERSION, true );
@@ -152,11 +152,15 @@ function bitcoin_block_render( $attributes, $is_block = false ) {
                     ?>
                     <div class="bitcoin-block__movement bitcoin-block__movement--<?php echo esc_attr( $direction ); ?>">
                         <span><?php echo esc_html( $arrow . ' ' . $sign . number_format_i18n( abs( $percent ), 2 ) . '%' ); ?></span>
-                        <small><?php echo esc_html( sprintf( __( '%sh change', 'bitcoin-block' ), number_format_i18n( $change['hours'] ) ) ); ?></small>
+                        <small><?php
+                        /* translators: %s: rounded number of hours between price observations. */
+                        echo esc_html( sprintf( __( '%sh change', 'bitcoin-block' ), number_format_i18n( $change['hours'] ) ) ); ?></small>
                     </div>
                 <?php else : ?><div class="bitcoin-block__meta"><?php esc_html_e( 'Daily change unavailable', 'bitcoin-block' ); ?></div><?php endif; ?>
             </div>
-            <div class="bitcoin-block__meta"><?php echo esc_html( sprintf( __( 'As of %s UTC', 'bitcoin-block' ), gmdate( 'M j, H:i', $data['time'] ) ) ); ?> · mempool.space</div>
+            <div class="bitcoin-block__meta"><?php
+                /* translators: %s: UTC timestamp of the latest price observation. */
+                echo esc_html( sprintf( __( 'As of %s UTC', 'bitcoin-block' ), gmdate( 'M j, H:i', $data['time'] ) ) ); ?> · mempool.space</div>
             <?php if ( time() - $data['time'] > HOUR_IN_SECONDS ) : ?><div class="bitcoin-block__meta"><?php esc_html_e( 'Older price; current data may be unavailable.', 'bitcoin-block' ); ?></div><?php endif; ?>
         <?php else : ?><p class="bitcoin-block__meta"><?php esc_html_e( 'Bitcoin price currently unavailable.', 'bitcoin-block' ); ?></p><?php endif; ?>
     </div>
