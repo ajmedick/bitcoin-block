@@ -1,19 +1,19 @@
 <?php
 /**
- * Plugin Name: Bitcoin Block by Alex Medick
+ * Plugin Name: Mojave Bitcoin Tracker
  * Description: A lightweight Bitcoin price ticker with daily price change.
- * Version: 1.1.4
+ * Version: 1.1.5
  * Requires at least: 6.3
  * Requires PHP: 7.4
  * Author: Alex Medick
  * Author URI: https://alexmedick.com/
  * License: GPL-2.0-or-later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain: bitcoin-block-by-alex-medick
+ * Text Domain: mojave-bitcoin-tracker
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-const BITCOIN_BLOCK_VERSION = '1.1.4';
+const BITCOIN_BLOCK_VERSION = '1.1.5';
 
 function bitcoin_block_boot() {
     wp_register_script( 'bitcoin-block-editor', plugins_url( 'assets/editor.js', __FILE__ ), array( 'wp-blocks', 'wp-element', 'wp-block-editor', 'wp-components', 'wp-i18n' ), BITCOIN_BLOCK_VERSION, true );
@@ -25,23 +25,23 @@ add_action( 'init', 'bitcoin_block_boot' );
 
 function bitcoin_block_settings() {
     register_setting( 'bitcoin_block', 'bitcoin_block_consent', array( 'type' => 'boolean', 'sanitize_callback' => 'rest_sanitize_boolean', 'default' => false ) );
-    add_settings_section( 'bitcoin_block_service', __( 'Price data', 'bitcoin-block-by-alex-medick' ), function () {
-        echo '<p>' . esc_html__( 'Enable requests from your WordPress server to mempool.space for Bitcoin prices. The service receives your server IP and ordinary HTTP request metadata, not visitor details. No requests are made until enabled.', 'bitcoin-block-by-alex-medick' ) . '</p>';
+    add_settings_section( 'bitcoin_block_service', __( 'Price data', 'mojave-bitcoin-tracker' ), function () {
+        echo '<p>' . esc_html__( 'Enable requests from your WordPress server to mempool.space for Bitcoin prices. The service receives your server IP and ordinary HTTP request metadata, not visitor details. No requests are made until enabled.', 'mojave-bitcoin-tracker' ) . '</p>';
     }, 'bitcoin-block' );
-    add_settings_field( 'bitcoin_block_consent', __( 'External price service', 'bitcoin-block-by-alex-medick' ), function () {
-        echo '<label><input type="checkbox" name="bitcoin_block_consent" value="1" ' . checked( get_option( 'bitcoin_block_consent', false ), true, false ) . '> ' . esc_html__( 'Allow requests to mempool.space', 'bitcoin-block-by-alex-medick' ) . '</label>';
+    add_settings_field( 'bitcoin_block_consent', __( 'External price service', 'mojave-bitcoin-tracker' ), function () {
+        echo '<label><input type="checkbox" name="bitcoin_block_consent" value="1" ' . checked( get_option( 'bitcoin_block_consent', false ), true, false ) . '> ' . esc_html__( 'Allow requests to mempool.space', 'mojave-bitcoin-tracker' ) . '</label>';
     }, 'bitcoin-block', 'bitcoin_block_service' );
 }
 add_action( 'admin_init', 'bitcoin_block_settings' );
 
 function bitcoin_block_menu() {
-    add_options_page( 'Bitcoin Block', 'Bitcoin Block', 'manage_options', 'bitcoin-block', function () {
+    add_options_page( 'Mojave Bitcoin Tracker', 'Mojave Bitcoin Tracker', 'manage_options', 'bitcoin-block', function () {
         if ( ! current_user_can( 'manage_options' ) ) { return; }
-        echo '<div class="wrap"><h1>Bitcoin Block</h1><form method="post" action="options.php">';
+        echo '<div class="wrap"><h1>Mojave Bitcoin Tracker</h1><form method="post" action="options.php">';
         settings_fields( 'bitcoin_block' );
         do_settings_sections( 'bitcoin-block' );
         submit_button();
-        echo '</form><p>' . esc_html__( 'Add the Bitcoin Block in the block editor, or use [bitcoin_block currency="USD" theme="dark"].', 'bitcoin-block-by-alex-medick' ) . '</p></div>';
+        echo '</form><p>' . esc_html__( 'Add the Mojave Bitcoin Tracker in the block editor, or use [bitcoin_block currency="USD" theme="dark"].', 'mojave-bitcoin-tracker' ) . '</p></div>';
     } );
 }
 add_action( 'admin_menu', 'bitcoin_block_menu' );
@@ -66,7 +66,7 @@ function bitcoin_block_prices() {
     $fallback = get_transient( 'bitcoin_block_last_good' );
     if ( get_transient( 'bitcoin_block_retry' ) ) { return $fallback; }
     set_transient( 'bitcoin_block_retry', 1, MINUTE_IN_SECONDS );
-    $response = wp_safe_remote_get( 'https://mempool.space/api/v1/prices', array( 'timeout' => 4, 'user-agent' => 'Bitcoin Block/' . BITCOIN_BLOCK_VERSION, 'redirection' => 0, 'limit_response_size' => 16384 ) );
+    $response = wp_safe_remote_get( 'https://mempool.space/api/v1/prices', array( 'timeout' => 4, 'user-agent' => 'Mojave Bitcoin Tracker/' . BITCOIN_BLOCK_VERSION, 'redirection' => 0, 'limit_response_size' => 16384 ) );
     if ( ! is_wp_error( $response ) && 200 === wp_remote_retrieve_response_code( $response ) ) {
         $prices = bitcoin_block_parse_prices( json_decode( wp_remote_retrieve_body( $response ), true ) );
         if ( $prices ) {
@@ -108,7 +108,7 @@ function bitcoin_block_change( $data, $currency ) {
         // Bound repeat requests, including failed requests, per currency.
         set_transient( $key, array( 'target' => $target, 'history' => false ), 5 * MINUTE_IN_SECONDS );
         $url = 'https://mempool.space/api/v1/historical-price?currency=' . rawurlencode( $currency ) . '&timestamp=' . (int) $target;
-        $response = wp_safe_remote_get( $url, array( 'timeout' => 4, 'user-agent' => 'Bitcoin Block/' . BITCOIN_BLOCK_VERSION, 'redirection' => 0, 'limit_response_size' => 16384 ) );
+        $response = wp_safe_remote_get( $url, array( 'timeout' => 4, 'user-agent' => 'Mojave Bitcoin Tracker/' . BITCOIN_BLOCK_VERSION, 'redirection' => 0, 'limit_response_size' => 16384 ) );
         $history = false;
         if ( ! is_wp_error( $response ) && 200 === wp_remote_retrieve_response_code( $response ) ) {
             $history = bitcoin_block_parse_history( json_decode( wp_remote_retrieve_body( $response ), true ), $currency, $target );
@@ -140,10 +140,10 @@ function bitcoin_block_render( $attributes, $is_block = false ) {
     ob_start();
     ?>
     <div <?php echo $wrapper; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Generated by WordPress or escaped above. ?>>
-        <div class="bitcoin-block__header"><span class="bitcoin-block__logo" aria-hidden="true">₿</span><span><strong><?php esc_html_e( 'Bitcoin', 'bitcoin-block-by-alex-medick' ); ?></strong><small><?php echo esc_html( 'BTC / ' . $currency ); ?></small></span></div>
+        <div class="bitcoin-block__header"><span class="bitcoin-block__logo" aria-hidden="true">₿</span><span><strong><?php esc_html_e( 'Bitcoin', 'mojave-bitcoin-tracker' ); ?></strong><small><?php echo esc_html( 'BTC / ' . $currency ); ?></small></span></div>
         <?php if ( $valid ) : ?>
             <div class="bitcoin-block__quote">
-                <div class="bitcoin-block__unit"><?php esc_html_e( '1 BTC =', 'bitcoin-block-by-alex-medick' ); ?></div>
+                <div class="bitcoin-block__unit"><?php esc_html_e( '1 BTC =', 'mojave-bitcoin-tracker' ); ?></div>
                 <div class="bitcoin-block__price"><?php echo esc_html( $currency . ' ' . number_format_i18n( $data[$currency], 2 ) ); ?></div>
                 <?php if ( $change ) :
                     $percent = $change['percent'];
@@ -155,15 +155,15 @@ function bitcoin_block_render( $attributes, $is_block = false ) {
                         <span><?php echo esc_html( $arrow . ' ' . $sign . number_format_i18n( abs( $percent ), 2 ) . '%' ); ?></span>
                         <small><?php
                         /* translators: %s: rounded number of hours between price observations. */
-                        echo esc_html( sprintf( __( '%sh change', 'bitcoin-block-by-alex-medick' ), number_format_i18n( $change['hours'] ) ) ); ?></small>
+                        echo esc_html( sprintf( __( '%sh change', 'mojave-bitcoin-tracker' ), number_format_i18n( $change['hours'] ) ) ); ?></small>
                     </div>
-                <?php else : ?><div class="bitcoin-block__meta"><?php esc_html_e( 'Daily change unavailable', 'bitcoin-block-by-alex-medick' ); ?></div><?php endif; ?>
+                <?php else : ?><div class="bitcoin-block__meta"><?php esc_html_e( 'Daily change unavailable', 'mojave-bitcoin-tracker' ); ?></div><?php endif; ?>
             </div>
             <div class="bitcoin-block__meta"><?php
                 /* translators: %s: UTC timestamp of the latest price observation. */
-                echo esc_html( sprintf( __( 'As of %s UTC', 'bitcoin-block-by-alex-medick' ), gmdate( 'M j, H:i', $data['time'] ) ) ); ?></div>
-            <?php if ( time() - $data['time'] > HOUR_IN_SECONDS ) : ?><div class="bitcoin-block__meta"><?php esc_html_e( 'Older price; current data may be unavailable.', 'bitcoin-block-by-alex-medick' ); ?></div><?php endif; ?>
-        <?php else : ?><p class="bitcoin-block__meta"><?php esc_html_e( 'Bitcoin price currently unavailable.', 'bitcoin-block-by-alex-medick' ); ?></p><?php endif; ?>
+                echo esc_html( sprintf( __( 'As of %s UTC', 'mojave-bitcoin-tracker' ), gmdate( 'M j, H:i', $data['time'] ) ) ); ?></div>
+            <?php if ( time() - $data['time'] > HOUR_IN_SECONDS ) : ?><div class="bitcoin-block__meta"><?php esc_html_e( 'Older price; current data may be unavailable.', 'mojave-bitcoin-tracker' ); ?></div><?php endif; ?>
+        <?php else : ?><p class="bitcoin-block__meta"><?php esc_html_e( 'Bitcoin price currently unavailable.', 'mojave-bitcoin-tracker' ); ?></p><?php endif; ?>
     </div>
     <?php
     return ob_get_clean();

@@ -1,12 +1,12 @@
 {
   "apiVersion": 3,
   "name": "bitcoin-block/price",
-  "version": "1.1.4",
-  "title": "Bitcoin Block",
+  "version": "1.1.5",
+  "title": "Mojave Bitcoin Tracker",
   "category": "widgets",
   "icon": "chart-line",
   "description": "Display the Bitcoin price and daily market change.",
-  "textdomain": "bitcoin-block-by-alex-medick",
+  "textdomain": "mojave-bitcoin-tracker",
   "attributes": {
     "currency": {
       "type": "string",

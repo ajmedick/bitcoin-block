@@ -1,4 +1,4 @@
-# Bitcoin Block by Alex Medick
+# Mojave Bitcoin Tracker
 
 A free, GPL-2.0-or-later WordPress plugin for Bitcoin price and daily market movement. No build step, paid API key, external scripts, or custom hosting. See readme.txt for installation and external-service information.
 

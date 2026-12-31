@@ -33,12 +33,12 @@ jobs:
           wp core download --path="$RUNNER_TEMP/wordpress"
           cd "$RUNNER_TEMP/wordpress"
           wp config create --dbname=wordpress --dbuser=wordpress --dbpass=wordpress --dbhost=127.0.0.1:3306
-          wp core install --url=http://localhost:8080 --title="Disposable Bitcoin Block tests" --admin_user=integration --admin_password=disposable-test-password --admin_email=test@example.invalid --skip-email
+          wp core install --url=http://localhost:8080 --title="Disposable Mojave Bitcoin Tracker tests" --admin_user=integration --admin_password=disposable-test-password --admin_email=test@example.invalid --skip-email
           wp core version
-          mkdir -p wp-content/plugins/bitcoin-block-by-alex-medick
-          cp "$GITHUB_WORKSPACE"/{bitcoin-block.php,block.json,uninstall.php,readme.txt,README.md,LICENSE} wp-content/plugins/bitcoin-block-by-alex-medick/
-          cp -R "$GITHUB_WORKSPACE/assets" wp-content/plugins/bitcoin-block-by-alex-medick/
-          wp plugin activate bitcoin-block-by-alex-medick
+          mkdir -p wp-content/plugins/mojave-bitcoin-tracker
+          cp "$GITHUB_WORKSPACE"/{bitcoin-block.php,block.json,uninstall.php,readme.txt,README.md,LICENSE} wp-content/plugins/mojave-bitcoin-tracker/
+          cp -R "$GITHUB_WORKSPACE/assets" wp-content/plugins/mojave-bitcoin-tracker/
+          wp plugin activate mojave-bitcoin-tracker
       - name: Real WordPress rendering and live data
         run: |
           cd "$RUNNER_TEMP/wordpress"
@@ -49,5 +49,5 @@ jobs:
           cd "$RUNNER_TEMP/wordpress"
           wp plugin install plugin-check --activate
           set -o pipefail
-          wp plugin check bitcoin-block-by-alex-medick --format=table | tee plugin-check.txt
+          wp plugin check mojave-bitcoin-tracker --format=table | tee plugin-check.txt
           if grep -E "[[:space:]]ERROR[[:space:]]" plugin-check.txt; then exit 1; fi

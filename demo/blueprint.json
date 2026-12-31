@@ -24,7 +24,7 @@
     },
     {
       "step": "runPHP",
-      "code": "<?php\nrequire_once '/wordpress/wp-load.php';\nupdate_option('bitcoin_block_consent', true);\n$page = wp_insert_post(array('post_type'=>'page','post_status'=>'publish','post_title'=>'Bitcoin Block demo','post_content'=>'<!-- wp:paragraph --><p>A temporary test page for Bitcoin Block. The widgets below use the public mempool.space price service.</p><!-- /wp:paragraph --><!-- wp:bitcoin-block/price {\"currency\":\"USD\",\"theme\":\"dark\"} /--><!-- wp:bitcoin-block/price {\"currency\":\"EUR\",\"theme\":\"light\"} /-->'), true);\nif (is_wp_error($page)) { throw new RuntimeException($page->get_error_message()); }\nupdate_option('show_on_front', 'page');\nupdate_option('page_on_front', $page);\n"
+      "code": "<?php\nrequire_once '/wordpress/wp-load.php';\nupdate_option('bitcoin_block_consent', true);\n$page = wp_insert_post(array('post_type'=>'page','post_status'=>'publish','post_title'=>'Mojave Bitcoin Tracker demo','post_content'=>'<!-- wp:paragraph --><p>A temporary test page for Mojave Bitcoin Tracker. The widgets below use the public mempool.space price service.</p><!-- /wp:paragraph --><!-- wp:bitcoin-block/price {\"currency\":\"USD\",\"theme\":\"dark\"} /--><!-- wp:bitcoin-block/price {\"currency\":\"EUR\",\"theme\":\"light\"} /-->'), true);\nif (is_wp_error($page)) { throw new RuntimeException($page->get_error_message()); }\nupdate_option('show_on_front', 'page');\nupdate_option('page_on_front', $page);\n"
     }
   ]
 }
