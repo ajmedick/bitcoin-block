@@ -1,0 +1,51 @@
+name: WordPress integration
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  wordpress:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    services:
+      mysql:
+        image: mariadb:10.11
+        env:
+          MARIADB_DATABASE: wordpress
+          MARIADB_USER: wordpress
+          MARIADB_PASSWORD: wordpress
+          MARIADB_ROOT_PASSWORD: disposable-root
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="healthcheck.sh --connect --innodb_initialized"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: mysqli, curl
+          tools: wp-cli
+      - name: Start clean WordPress
+        run: |
+          wp core download --path="$RUNNER_TEMP/wordpress"
+          cd "$RUNNER_TEMP/wordpress"
+          wp config create --dbname=wordpress --dbuser=wordpress --dbpass=wordpress --dbhost=127.0.0.1:3306
+          wp core install --url=http://localhost:8080 --title="Disposable Bitcoin Block tests" --admin_user=integration --admin_password=disposable-test-password --admin_email=test@example.invalid --skip-email
+          wp core version
+          mkdir -p wp-content/plugins/bitcoin-block
+          cp "$GITHUB_WORKSPACE"/{bitcoin-block.php,block.json,uninstall.php,readme.txt,README.md,LICENSE} wp-content/plugins/bitcoin-block/
+          cp -R "$GITHUB_WORKSPACE/assets" wp-content/plugins/bitcoin-block/
+          wp plugin activate bitcoin-block
+      - name: Real WordPress rendering and live data
+        run: |
+          cd "$RUNNER_TEMP/wordpress"
+          wp eval-file "$GITHUB_WORKSPACE/tests/wordpress.integration.php"
+      - name: Official Plugin Check
+        if: always()
+        run: |
+          cd "$RUNNER_TEMP/wordpress"
+          wp plugin install plugin-check --activate
+          wp plugin check bitcoin-block --format=table
